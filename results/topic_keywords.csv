@@ -1,0 +1,201 @@
+﻿Modell,Thema,Name,Anteil,Rang,Keyword,Gewicht
+NMF,3,Straße und Verkehr,0.27,1,straße,0.0678
+NMF,3,Straße und Verkehr,0.27,2,schlagloch,0.014
+NMF,3,Straße und Verkehr,0.27,3,kreuzung,0.0087
+NMF,3,Straße und Verkehr,0.27,4,auto,0.0083
+NMF,3,Straße und Verkehr,0.27,5,fahrzeug,0.0078
+NMF,3,Straße und Verkehr,0.27,6,baum,0.0072
+NMF,3,Straße und Verkehr,0.27,7,kind,0.0051
+NMF,3,Straße und Verkehr,0.27,8,fußgänger,0.005
+NMF,3,Straße und Verkehr,0.27,9,fahren,0.0045
+NMF,3,Straße und Verkehr,0.27,10,schild,0.0044
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,1,glasscherbe,0.0761
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,2,radweg,0.0681
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,3,gefahrenstelle,0.0267
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,4,haltestelle,0.025
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,5,weg,0.0135
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,6,radfahrer,0.0122
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,7,scherbe,0.0092
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,8,verteilen,0.0087
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,9,kreuzung,0.007
+NMF,7,Glasscherben auf Rad- und Gehwegen,0.118,10,fahrbahn,0.0067
+NMF,2,Müll allgemein,0.114,1,müll,0.1444
+NMF,2,Müll allgemein,0.114,2,ablagern,0.0187
+NMF,2,Müll allgemein,0.114,3,entsorgen,0.0171
+NMF,2,Müll allgemein,0.114,4,mülleimer,0.0134
+NMF,2,Müll allgemein,0.114,5,ablegen,0.0124
+NMF,2,Müll allgemein,0.114,6,entsorgt,0.0121
+NMF,2,Müll allgemein,0.114,7,sammeln,0.0083
+NMF,2,Müll allgemein,0.114,8,verteilen,0.008
+NMF,2,Müll allgemein,0.114,9,haltestelle,0.0063
+NMF,2,Müll allgemein,0.114,10,divers,0.0061
+NMF,6,Bewuchs und blockierte Fußwege,0.112,1,fußweg,0.1171
+NMF,6,Bewuchs und blockierte Fußwege,0.112,2,grundstück,0.0168
+NMF,6,Bewuchs und blockierte Fußwege,0.112,3,baum,0.0157
+NMF,6,Bewuchs und blockierte Fußwege,0.112,4,wachsen,0.0139
+NMF,6,Bewuchs und blockierte Fußwege,0.112,5,blockieren,0.0068
+NMF,6,Bewuchs und blockierte Fußwege,0.112,6,fußgänger,0.0064
+NMF,6,Bewuchs und blockierte Fußwege,0.112,7,weg,0.0062
+NMF,6,Bewuchs und blockierte Fußwege,0.112,8,anliegerpflicht,0.0055
+NMF,6,Bewuchs und blockierte Fußwege,0.112,9,kinderwagen,0.0054
+NMF,6,Bewuchs und blockierte Fußwege,0.112,10,unkraut,0.0052
+NMF,8,Abgestellter Sperrmüll,0.092,1,abstellen,0.127
+NMF,8,Abgestellter Sperrmüll,0.092,2,sperrmüll,0.0918
+NMF,8,Abgestellter Sperrmüll,0.092,3,alt,0.052
+NMF,8,Abgestellter Sperrmüll,0.092,4,entsorgen,0.0435
+NMF,8,Abgestellter Sperrmüll,0.092,5,entsorgt,0.0425
+NMF,8,Abgestellter Sperrmüll,0.092,6,entsorgung,0.041
+NMF,8,Abgestellter Sperrmüll,0.092,7,matratze,0.0208
+NMF,8,Abgestellter Sperrmüll,0.092,8,sofa,0.0145
+NMF,8,Abgestellter Sperrmüll,0.092,9,schrank,0.01
+NMF,8,Abgestellter Sperrmüll,0.092,10,fahrrad,0.0092
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,1,container,0.1558
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,2,leeren,0.0226
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,3,pappe,0.0223
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,4,altkleider,0.0199
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,5,altkleidercontainer,0.0186
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,6,kleidung,0.0147
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,7,papier,0.0131
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,8,entsorgen,0.0129
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,9,glas,0.0126
+NMF,9,Volle Wertstoff- und Altkleidercontainer,0.067,10,leerung,0.0111
+NMF,1,Straßenlaterne defekt,0.061,1,straßenlaterne,0.1598
+NMF,1,Straßenlaterne defekt,0.061,2,defekt,0.1505
+NMF,1,Straßenlaterne defekt,0.061,3,reparatur,0.0322
+NMF,1,Straßenlaterne defekt,0.061,4,hausnummer,0.0212
+NMF,1,Straßenlaterne defekt,0.061,5,leuchten,0.0193
+NMF,1,Straßenlaterne defekt,0.061,6,reparieren,0.0153
+NMF,1,Straßenlaterne defekt,0.061,7,straßenbeleuchtung,0.0144
+NMF,1,Straßenlaterne defekt,0.061,8,haus,0.0142
+NMF,1,Straßenlaterne defekt,0.061,9,funktionieren,0.0133
+NMF,1,Straßenlaterne defekt,0.061,10,nummer,0.0113
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,1,illegal,0.1341
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,2,ablagerung,0.1079
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,3,müllablagerung,0.0497
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,4,beseitigung,0.0436
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,5,sperrmüll,0.028
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,6,divers,0.0253
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,7,unrat,0.0186
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,8,müllsack,0.0154
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,9,altkleidercontainer,0.0143
+NMF,4,Illegale Ablagerung (Formelsprache),0.06,10,parkplatz,0.0106
+NMF,0,Gehweg (gemischt),0.056,1,gehweg,0.1719
+NMF,0,Gehweg (gemischt),0.056,2,entsorgung,0.0114
+NMF,0,Gehweg (gemischt),0.056,3,wachsen,0.0095
+NMF,0,Gehweg (gemischt),0.056,4,markieren,0.0094
+NMF,0,Gehweg (gemischt),0.056,5,alt,0.0087
+NMF,0,Gehweg (gemischt),0.056,6,grundstück,0.0076
+NMF,0,Gehweg (gemischt),0.056,7,kühlschrank,0.0068
+NMF,0,Gehweg (gemischt),0.056,8,matratze,0.0063
+NMF,0,Gehweg (gemischt),0.056,9,entsorgt,0.0063
+NMF,0,Gehweg (gemischt),0.056,10,haus,0.0061
+NMF,5,Laterne flackert oder fällt aus,0.051,1,laterne,0.2178
+NMF,5,Laterne flackert oder fällt aus,0.051,2,leuchten,0.0346
+NMF,5,Laterne flackert oder fällt aus,0.051,3,defekt,0.0319
+NMF,5,Laterne flackert oder fällt aus,0.051,4,nummer,0.031
+NMF,5,Laterne flackert oder fällt aus,0.051,5,flackern,0.0278
+NMF,5,Laterne flackert oder fällt aus,0.051,6,reparieren,0.0177
+NMF,5,Laterne flackert oder fällt aus,0.051,7,haus,0.0172
+NMF,5,Laterne flackert oder fällt aus,0.051,8,funktionieren,0.0159
+NMF,5,Laterne flackert oder fällt aus,0.051,9,ausfallen,0.0131
+NMF,5,Laterne flackert oder fällt aus,0.051,10,hausnummer,0.011
+LDA,5,Müll in Parks und an Haltestellen,0.142,1,müll,0.0425
+LDA,5,Müll in Parks und an Haltestellen,0.142,2,mülleimer,0.0142
+LDA,5,Müll in Parks und an Haltestellen,0.142,3,spielplatz,0.0106
+LDA,5,Müll in Parks und an Haltestellen,0.142,4,sack,0.0088
+LDA,5,Müll in Parks und an Haltestellen,0.142,5,sammeln,0.0084
+LDA,5,Müll in Parks und an Haltestellen,0.142,6,vermüllen,0.0075
+LDA,5,Müll in Parks und an Haltestellen,0.142,7,haltestelle,0.0075
+LDA,5,Müll in Parks und an Haltestellen,0.142,8,verteilen,0.0074
+LDA,5,Müll in Parks und an Haltestellen,0.142,9,finden,0.0073
+LDA,5,Müll in Parks und an Haltestellen,0.142,10,wiese,0.0068
+LDA,0,Sperrmüll auf Gehwegen,0.128,1,müll,0.0586
+LDA,0,Sperrmüll auf Gehwegen,0.128,2,gehweg,0.0462
+LDA,0,Sperrmüll auf Gehwegen,0.128,3,alt,0.0447
+LDA,0,Sperrmüll auf Gehwegen,0.128,4,entsorgt,0.0389
+LDA,0,Sperrmüll auf Gehwegen,0.128,5,entsorgen,0.0382
+LDA,0,Sperrmüll auf Gehwegen,0.128,6,abstellen,0.0374
+LDA,0,Sperrmüll auf Gehwegen,0.128,7,sperrmüll,0.0362
+LDA,0,Sperrmüll auf Gehwegen,0.128,8,entsorgung,0.0253
+LDA,0,Sperrmüll auf Gehwegen,0.128,9,ablegen,0.0202
+LDA,0,Sperrmüll auf Gehwegen,0.128,10,matratze,0.0183
+LDA,6,Verkehr und Verkehrssicherheit,0.122,1,straße,0.0214
+LDA,6,Verkehr und Verkehrssicherheit,0.122,2,fußgänger,0.0213
+LDA,6,Verkehr und Verkehrssicherheit,0.122,3,radfahrer,0.0211
+LDA,6,Verkehr und Verkehrssicherheit,0.122,4,kind,0.0196
+LDA,6,Verkehr und Verkehrssicherheit,0.122,5,ampel,0.0189
+LDA,6,Verkehr und Verkehrssicherheit,0.122,6,fahren,0.0173
+LDA,6,Verkehr und Verkehrssicherheit,0.122,7,schlagloch,0.016
+LDA,6,Verkehr und Verkehrssicherheit,0.122,8,auto,0.0146
+LDA,6,Verkehr und Verkehrssicherheit,0.122,9,radweg,0.0146
+LDA,6,Verkehr und Verkehrssicherheit,0.122,10,kreuzung,0.0144
+LDA,8,Defekte Beleuchtung,0.117,1,laterne,0.0546
+LDA,8,Defekte Beleuchtung,0.117,2,defekt,0.0542
+LDA,8,Defekte Beleuchtung,0.117,3,straßenlaterne,0.0486
+LDA,8,Defekte Beleuchtung,0.117,4,straße,0.0196
+LDA,8,Defekte Beleuchtung,0.117,5,leuchten,0.0192
+LDA,8,Defekte Beleuchtung,0.117,6,reparatur,0.0188
+LDA,8,Defekte Beleuchtung,0.117,7,kreuzung,0.0175
+LDA,8,Defekte Beleuchtung,0.117,8,funktionieren,0.0163
+LDA,8,Defekte Beleuchtung,0.117,9,haus,0.0161
+LDA,8,Defekte Beleuchtung,0.117,10,reparieren,0.0156
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,1,baum,0.0568
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,2,container,0.0513
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,3,fahrrad,0.0238
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,4,ast,0.0162
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,5,straße,0.0156
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,6,platz,0.0133
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,7,pappe,0.0102
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,8,leeren,0.0093
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,9,altkleidercontainer,0.0091
+LDA,7,"Gemischt: Bäume, Container, Fahrräder",0.088,10,rad,0.0087
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,1,radweg,0.0344
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,2,glasscherbe,0.0265
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,3,wachsen,0.0232
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,4,gehweg,0.0204
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,5,markieren,0.0199
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,6,baumscheibe,0.0173
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,7,unkraut,0.0136
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,8,brücke,0.013
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,9,weg,0.0127
+LDA,1,"Gemischt: Radwege, Scherben, Bewuchs",0.086,10,fußweg,0.0122
+LDA,3,Baustellen und Beschilderung,0.085,1,baustelle,0.0219
+LDA,3,Baustellen und Beschilderung,0.085,2,schild,0.0169
+LDA,3,Baustellen und Beschilderung,0.085,3,zustand,0.0105
+LDA,3,Baustellen und Beschilderung,0.085,4,aufstellen,0.0081
+LDA,3,Baustellen und Beschilderung,0.085,5,maßnahme,0.0077
+LDA,3,Baustellen und Beschilderung,0.085,6,prüfen,0.0075
+LDA,3,Baustellen und Beschilderung,0.085,7,gehweg,0.006
+LDA,3,Baustellen und Beschilderung,0.085,8,entsprechend,0.0059
+LDA,3,Baustellen und Beschilderung,0.085,9,situation,0.0057
+LDA,3,Baustellen und Beschilderung,0.085,10,sperren,0.0057
+LDA,4,Reinigung und Anliegerpflicht,0.084,1,gehweg,0.0544
+LDA,4,Reinigung und Anliegerpflicht,0.084,2,straße,0.0507
+LDA,4,Reinigung und Anliegerpflicht,0.084,3,fußweg,0.0456
+LDA,4,Reinigung und Anliegerpflicht,0.084,4,grundstück,0.0275
+LDA,4,Reinigung und Anliegerpflicht,0.084,5,reinigung,0.016
+LDA,4,Reinigung und Anliegerpflicht,0.084,6,laub,0.0125
+LDA,4,Reinigung und Anliegerpflicht,0.084,7,glasscherbe,0.012
+LDA,4,Reinigung und Anliegerpflicht,0.084,8,eigentümer,0.0103
+LDA,4,Reinigung und Anliegerpflicht,0.084,9,kinderwagen,0.0102
+LDA,4,Reinigung und Anliegerpflicht,0.084,10,anliegerpflicht,0.0101
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,1,fahrzeug,0.0391
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,2,parkplatz,0.0304
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,3,parken,0.023
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,4,auto,0.0202
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,5,öffentlich,0.0167
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,6,abstellen,0.0141
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,7,kennzeichen,0.0137
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,8,straße,0.0128
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,9,poller,0.0116
+LDA,9,Parken und abgestellte Fahrzeuge,0.075,10,blockieren,0.0098
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,1,illegal,0.0473
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,2,ablagerung,0.0365
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,3,hängen,0.0297
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,4,wasser,0.0219
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,5,plakat,0.0212
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,6,wahlplakat,0.0202
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,7,müllablagerung,0.019
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,8,haltestelle,0.0179
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,9,verstopft,0.0177
+LDA,2,Gemischt: Ablagerungen und Plakate,0.072,10,beseitigung,0.0145

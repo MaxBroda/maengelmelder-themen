@@ -2,7 +2,9 @@
 
     python -m maengelmelder.analyze [--k 10]
 
-- topics_nmf.csv, topics_lda.csv: Anteil, Top-Wörter und Beispielmeldungen je Thema
+- topics_nmf.csv, topics_lda.csv: Name, Anteil, Top-Wörter und Beispielmeldungen je Thema
+- topic_keywords.csv: Top-Keywords je Thema mit Gewicht, für NMF und LDA
+- topics_nmf.png, topics_lda.png: Themenübersicht mit Anteil und Top-Keywords
 - crosstab_nmf.csv/.png: Verteilung der NMF-Themen je service_name
 - subtopics.csv, subtopics_k.csv: Unterthemen je Kategorie (NMF) und die Kennzahlen zur Wahl ihres k
 - results.xlsx: alle Tabellen zusätzlich als Blätter einer Excel-Datei
@@ -11,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping
 from pathlib import Path
 
 import matplotlib
@@ -21,19 +24,28 @@ import numpy as np
 import pandas as pd
 
 from maengelmelder.export import ResultWriter
+from maengelmelder.labels import LDA_LABELS, NMF_LABELS, SUBTOPIC_LABELS, TopicLabels
 from maengelmelder.select_k import KSelection
 from maengelmelder.topics import FittedTopics, TopicEvaluator, lda_spec, nmf_spec
 from maengelmelder.vectorize import CorpusVectorizer
 
 
-def topic_table(topics: FittedTopics, descriptions: pd.Series, n_terms: int = 10, n_examples: int = 2) -> pd.DataFrame:
+SERIES_COLOR = "#257de0"
+TEXT_PRIMARY = "#191919"
+TEXT_SECONDARY = "#666666"
+
+
+def topic_table(topics: FittedTopics, descriptions: pd.Series, labels: TopicLabels, n_terms: int = 10,
+                n_examples: int = 2) -> pd.DataFrame:
     dominant = topics.dominant_topic()
     rows = []
     for topic, terms in enumerate(topics.top_terms(n_terms)):
         strongest = np.argsort(topics.doc_topics[:, topic])[::-1][:n_examples]
         rows.append({
             "Thema": topic,
+            "Name": labels.name(topic, terms),
             "Anteil": round(float((dominant == topic).mean()), 3),
+            "Meldungen": int((dominant == topic).sum()),
             "Top-Wörter": " ".join(terms),
             "Beispiele": " | ".join(_shorten(descriptions.iloc[i]) for i in strongest),
         })
@@ -43,6 +55,49 @@ def topic_table(topics: FittedTopics, descriptions: pd.Series, n_terms: int = 10
 def _shorten(text: str, length: int = 140) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= length else text[: length - 1] + "…"
+
+
+def keyword_table(topics: FittedTopics, labels: TopicLabels, n_terms: int = 10) -> pd.DataFrame:
+    """Eine Zeile je Thema und Keyword, Themen absteigend nach Anteil."""
+    dominant = topics.dominant_topic()
+    rows = []
+    for topic, weighted in enumerate(topics.top_weights(n_terms)):
+        name = labels.name(topic, [term for term, _ in weighted])
+        share = round(float((dominant == topic).mean()), 3)
+        for rank, (term, weight) in enumerate(weighted, start=1):
+            rows.append({"Thema": topic, "Name": name, "Anteil": share, "Rang": rank,
+                         "Keyword": term, "Gewicht": round(weight, 4)})
+    return pd.DataFrame(rows).sort_values(["Anteil", "Thema", "Rang"], ascending=[False, True, True])
+
+
+def plot_topic_overview(keywords: pd.DataFrame, title: str, path: Path, n_terms: int = 8, columns: int = 2) -> None:
+    """Ein Feld je Thema: Name und Anteil als Überschrift, darunter die Top-Keywords nach Gewicht."""
+    topics = list(dict.fromkeys(keywords["Thema"]))
+    rows = -(-len(topics) // columns)
+    shown = keywords[keywords["Rang"] <= n_terms]
+    fig, axes = plt.subplots(rows, columns, figsize=(4.6 * columns, 2.1 * rows), sharex=True, squeeze=False)
+    for ax, topic in zip(axes.flat, topics):
+        terms = shown[shown["Thema"] == topic]
+        ax.barh(terms["Keyword"], terms["Gewicht"], color=SERIES_COLOR, height=0.6)
+        ax.invert_yaxis()
+        share = f"{terms['Anteil'].iloc[0] * 100:.1f}".replace(".", ",")
+        ax.set_title(f"{terms['Name'].iloc[0]} · {share} %",
+                     loc="left", fontsize=9, color=TEXT_PRIMARY)
+        ax.tick_params(axis="y", labelsize=8, length=0, colors=TEXT_PRIMARY)
+        ax.tick_params(axis="x", labelsize=7, colors=TEXT_SECONDARY)
+        ax.grid(axis="x", color="#e5e5e5", linewidth=0.6)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color("#cccccc")
+    for ax in axes.flat[len(topics):]:
+        ax.set_visible(False)
+    for ax in axes[-1]:
+        ax.set_xlabel("Gewicht im Thema", fontsize=8, color=TEXT_SECONDARY)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=TEXT_PRIMARY)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
 
 
 def plot_crosstab(crosstab: pd.DataFrame, labels: list[str], path: Path) -> None:
@@ -57,6 +112,7 @@ def plot_crosstab(crosstab: pd.DataFrame, labels: list[str], path: Path) -> None
     ax.set_title("NMF-Themen je Kategorie (Zeilenanteile)", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
+    plt.close(fig)
 
 
 class SubtopicAnalysis:
@@ -68,8 +124,9 @@ class SubtopicAnalysis:
     markiert. Sonst würde die Kohärenz ein zufälliges, großes k auswählen.
     """
 
-    def __init__(self, k_range: range = range(2, 9), min_docs: int = 500, min_stability: float = 0.75,
-                 runs: int = 3) -> None:
+    def __init__(self, labels: Mapping[str, TopicLabels] = SUBTOPIC_LABELS, k_range: range = range(2, 9),
+                 min_docs: int = 500, min_stability: float = 0.75, runs: int = 3) -> None:
+        self._labels = labels
         self._k_range = k_range
         self._min_docs = min_docs
         self._min_stability = min_stability
@@ -91,7 +148,8 @@ class SubtopicAnalysis:
             scores["gewählt"] = scores["k"] == k
             metrics.append(scores)
 
-            table = topic_table(spec.fit(k, seed=0), group["description"], n_terms=8, n_examples=1)
+            labels = self._labels.get(category, TopicLabels({}))
+            table = topic_table(spec.fit(k, seed=0), group["description"], labels, n_terms=8, n_examples=1)
             table.insert(0, "Kategorie", category)
             table.insert(1, "stabil", is_stable)
             subtopics.append(table)
@@ -119,20 +177,28 @@ def main() -> None:
     nmf = nmf_spec(vectorizer.tfidf(documents)).fit(args.k, seed=0)
     lda = lda_spec(vectorizer.bag_of_words(documents)).fit(args.k, seed=0)
 
-    for name, topics in [("nmf", nmf), ("lda", lda)]:
-        table = topic_table(topics, corpus["description"])
+    keywords = []
+    for name, topics, labels in [("nmf", nmf, NMF_LABELS), ("lda", lda, LDA_LABELS)]:
+        table = topic_table(topics, corpus["description"], labels)
         writer.write(table, f"topics_{name}")
-        print(f"\n{name.upper()} (k={args.k})\n" + table[["Thema", "Anteil", "Top-Wörter"]].to_string(index=False))
+        print(f"\n{name.upper()} (k={args.k})\n" + table[["Thema", "Name", "Anteil", "Top-Wörter"]].to_string(index=False))
+
+        model_keywords = keyword_table(topics, labels)
+        plot_topic_overview(model_keywords, f"{name.upper()}, k = {args.k}: Anteil der Meldungen und Top-Keywords je Thema",
+                            args.out / f"topics_{name}.png")
+        keywords.append(model_keywords.assign(Modell=name.upper()))
+    writer.write(pd.concat(keywords)[["Modell", "Thema", "Name", "Anteil", "Rang", "Keyword", "Gewicht"]], "topic_keywords")
 
     crosstab = pd.crosstab(corpus["service_name"], nmf.dominant_topic(), normalize="index")
+    topic_names = [NMF_LABELS.name(t, terms) for t, terms in enumerate(nmf.top_terms(2))]
+    crosstab.columns = topic_names
     writer.write(crosstab, "crosstab_nmf", index=True)
-    labels = [f"{t}: {' '.join(terms)}" for t, terms in enumerate(nmf.top_terms(3))]
-    plot_crosstab(crosstab, labels, args.out / "crosstab_nmf.png")
+    plot_crosstab(crosstab, topic_names, args.out / "crosstab_nmf.png")
 
     subtopics, metrics = SubtopicAnalysis().run(corpus)
     writer.write(subtopics, "subtopics")
     writer.write(metrics, "subtopics_k")
-    print("\nUnterthemen je Kategorie\n" + subtopics[["Kategorie", "Thema", "Anteil", "Top-Wörter"]].to_string(index=False))
+    print("\nUnterthemen je Kategorie\n" + subtopics[["Kategorie", "Name", "Anteil", "Top-Wörter"]].to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -27,6 +27,14 @@ class FittedTopics:
     def top_terms(self, n: int = 10) -> list[list[str]]:
         return [list(self.vocabulary[row.argsort()[::-1][:n]]) for row in self.components]
 
+    def top_weights(self, n: int = 10) -> list[list[tuple[str, float]]]:
+        """Top-Wörter je Thema mit ihrem Anteil am Gesamtgewicht des Themas (Summe über alle Wörter = 1)."""
+        shares = self.components / self.components.sum(axis=1, keepdims=True)
+        return [
+            [(str(self.vocabulary[i]), float(row[i])) for i in row.argsort()[::-1][:n]]
+            for row in shares
+        ]
+
     def dominant_topic(self) -> np.ndarray:
         return self.doc_topics.argmax(axis=1)
 

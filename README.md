@@ -78,11 +78,32 @@ Trainiert NMF und LDA mit k = 10 auf allen Meldungen. Laufzeit: etwa 30 Sekunden
 
 | Datei | Inhalt |
 |---|---|
-| `topics_nmf.csv`, `topics_lda.csv` | Anteil, Top-Wörter und Beispielmeldungen je Thema |
+| `topics_nmf.png`, `topics_lda.png` | Themenübersicht: Name, Anteil und Top-Keywords je Thema |
+| `topics_nmf.csv`, `topics_lda.csv` | Name, Anteil, Anzahl Meldungen, Top-Wörter und Beispielmeldungen je Thema |
+| `topic_keywords.csv` | Top-10-Keywords je Thema mit Gewicht, NMF und LDA |
 | `crosstab_nmf.csv`, `crosstab_nmf.png` | Anteil der NMF-Themen je `service_name` |
-| `subtopics.csv` | Unterthemen je Kategorie (NMF, Kategorien ab 500 Meldungen) |
+| `subtopics.csv` | Unterthemen je Kategorie mit Name (NMF, Kategorien ab 500 Meldungen) |
 | `subtopics_k.csv` | Kennzahlen zur Wahl von k je Kategorie |
 | `results.xlsx` | alle Tabellen aus `results/` als Blätter einer Excel-Datei, auch `k_selection` |
+
+### Themenübersicht (NMF, k = 10)
+
+![Themenübersicht NMF](results/topics_nmf.png)
+
+| Thema | Anteil | Top-Keywords |
+|---|---|---|
+| Straße und Verkehr | 27,0 % | straße, schlagloch, kreuzung, auto, fahrzeug, baum, kind, fußgänger |
+| Glasscherben auf Rad- und Gehwegen | 11,8 % | glasscherbe, radweg, gefahrenstelle, haltestelle, weg, radfahrer, scherbe |
+| Müll allgemein | 11,4 % | müll, ablagern, entsorgen, mülleimer, ablegen, sammeln, verteilen |
+| Bewuchs und blockierte Fußwege | 11,2 % | fußweg, grundstück, baum, wachsen, blockieren, fußgänger, anliegerpflicht |
+| Abgestellter Sperrmüll | 9,2 % | abstellen, sperrmüll, alt, entsorgen, matratze, sofa, schrank, fahrrad |
+| Volle Wertstoff- und Altkleidercontainer | 6,7 % | container, leeren, pappe, altkleider, altkleidercontainer, kleidung, papier |
+| Straßenlaterne defekt | 6,1 % | straßenlaterne, defekt, reparatur, hausnummer, leuchten, straßenbeleuchtung |
+| Illegale Ablagerung (Formelsprache) | 6,0 % | illegal, ablagerung, müllablagerung, beseitigung, sperrmüll, unrat, müllsack |
+| Gehweg (gemischt) | 5,6 % | gehweg, entsorgung, wachsen, markieren, grundstück, kühlschrank, matratze |
+| Laterne flackert oder fällt aus | 5,1 % | laterne, leuchten, defekt, nummer, flackern, reparieren, funktionieren |
+
+Anteil: Anteil der Meldungen, in denen das Thema dominiert. Die Namen stammen aus dem Lesen der Top-Keywords und Beispielmeldungen (`maengelmelder/labels.py`). Ein Name wird nur vergeben, wenn die zwei stärksten Keywords eines Themas passen. Nach einem neuen Datenabruf können sich die Themen verschieben; dann erscheint ein Thema als „Thema n“, bis es neu benannt ist.
 
 Die CSV-Dateien sind UTF-8 mit BOM und kommagetrennt. Für Excel ist `results.xlsx` gedacht: Ein deutsches Excel erwartet in CSV-Dateien Semikolons und zeigt sie sonst in einer einzigen Spalte an.
 
@@ -97,9 +118,9 @@ python -m pytest
 ## Struktur
 
 ```
-maengelmelder/   Python-Paket (Datenabruf, später Vorverarbeitung und Modelle)
-notebooks/       Analyse und Auswertung
+maengelmelder/   Python-Paket: Datenabruf, Vorverarbeitung, Vektorisierung, Themenmodelle, Auswertung
 data/raw/        Rohdaten aus der API (nicht versioniert)
 data/processed/  bereinigte Texte (nicht versioniert)
+results/         Tabellen und Grafiken der Auswertung
 tests/
 ```
